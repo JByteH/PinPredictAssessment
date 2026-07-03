@@ -1,0 +1,4 @@
+services:
+  pinpredict-oms-mysql:
+    ports:
+      - "${MYSQL_HOST_PORT:-3307}:3306"

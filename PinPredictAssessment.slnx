@@ -1,0 +1,29 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Application/">
+    <Project Path="src/Application/PinPredict.Oms.Application.csproj" />
+  </Folder>
+  <Folder Name="/src/Domain/">
+    <Project Path="src/Domain/PinPredict.Oms.Domain.csproj" />
+  </Folder>
+  <Folder Name="/src/Endpoint/">
+    <Project Path="src/Endpoint/PinPredict.Oms.Endpoint.csproj" />
+  </Folder>
+  <Folder Name="/src/Infrastructure/">
+    <File Path="Database.MD" />
+    <Project Path="src/Infrastructure/PinPredict.Oms.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
+  <Folder Name="/tests/Application.UnitTests/">
+    <Project Path="tests/Application.UnitTests/PinPredict.Oms.Application.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Domain.UnitTests/">
+    <Project Path="tests/Domain.UnitTests/PinPredict.Oms.Domain.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/Infrastructure.UnitTests/">
+    <Project Path="tests/Infrastructure.UnitTests/PinPredict.Oms.Infrastructure.UnitTests.csproj" />
+  </Folder>
+  <Folder Name="/tests/ServiceTests/">
+    <Project Path="tests/ServiceTests/PinPredict.Oms.ServiceTests.csproj" />
+  </Folder>
+</Solution>

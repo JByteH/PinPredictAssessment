@@ -1,0 +1,8 @@
+@host = http://localhost:5000
+@orderId = 1
+
+# Start the API with:
+# dotnet run --project .\src\Endpoint\PinPredict.Oms.Endpoint.csproj
+
+GET {{host}}/orders/{{orderId}}
+Accept: application/json

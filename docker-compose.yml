@@ -1,0 +1,30 @@
+services:
+  pinpredict-oms-mysql:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: "${MYSQL_ROOT_PASSWORD:-pinpredict}"
+      MYSQL_DATABASE: Oms
+    volumes:
+      - pinpredict-oms-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--protocol=tcp", "-h", "127.0.0.1", "-P", "3306", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-pinpredict}"]
+      interval: 5s
+      timeout: 3s
+      retries: 20
+    restart: unless-stopped
+
+  pinpredict-oms-grate:
+    image: erikbra/grate:latest
+    depends_on:
+      pinpredict-oms-mysql:
+        condition: service_healthy
+    environment:
+      DATABASE_TYPE: mariadb
+      CREATE_DATABASE: "true"
+      APP_CONNSTRING: "Server=pinpredict-oms-mysql;Port=3306;Uid=root;Pwd=${MYSQL_ROOT_PASSWORD:-pinpredict};Database=Oms;AllowUserVariables=True;"
+    volumes:
+      - ./database/Grate:/db
+    restart: "no"
+
+volumes:
+  pinpredict-oms-mysql-data:
